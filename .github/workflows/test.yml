@@ -1,0 +1,30 @@
+name: Test
+
+on:
+  push:
+    branches: ["**"]
+    paths-ignore: ["**.md"]
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: macos-15
+    timeout-minutes: 20
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v7
+      - run: ./scripts/lint.sh
+      - uses: actions/cache@v6
+        with:
+          path: .build
+          key: swiftpm-${{ hashFiles('Package.resolved') }}-${{ github.sha }}
+          restore-keys: swiftpm-${{ hashFiles('Package.resolved') }}-
+      - run: swift test
