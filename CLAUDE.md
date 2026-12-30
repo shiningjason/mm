@@ -9,7 +9,7 @@
 | `docs/superpowers/specs/2026-12-23-mobile-worktree-review-design.md` | 產品行為、安全設計、API | 修改行為、API 或安全相關程式前 |
 | `docs/superpowers/plans/` | 實作計畫，順序列在 `2026-12-23-git-core.md` | 接續開發時 |
 
-規範的優先順序：使用者當下的指示，其次本檔案的「不可違反的規則」，再來是兩份規範文件，最後才是現有程式的寫法。**現有程式不是範本**，它尚未符合規範的地方列在 `docs/compliance-backlog.md`。
+規範的優先順序：使用者當下的指示，其次本檔案的「不可違反的規則」，再來是兩份規範文件，最後才是現有程式的寫法。現有程式與規範不一致時，以規範為準。
 
 @docs/architecture.md
 
@@ -39,7 +39,7 @@
 2. 先寫一條會失敗的情境測試，再實作。
 3. commit 前執行下方的 lint 與測試，兩者都必須通過。
 4. 修改 `Apps/` 後在本機編譯兩個 app，因為 GitHub Actions 只跑 lint 與測試。
-5. 修改到尚未符合規範的檔案時，新寫的部分依規範。既有的問題依 `docs/compliance-backlog.md` 修正，修正後把對應的項目從清單移除。
+5. 發現現有程式不符合規範時，一併修正或告訴使用者，不要照著寫。
 
 主分支為 `main`，開發在 `.claude/worktrees/` 的 worktree 與新分支進行。commit 訊息使用 conventional commits，類型用英文、說明用中文，例如 `feat: 新增檔案瀏覽`。
 
